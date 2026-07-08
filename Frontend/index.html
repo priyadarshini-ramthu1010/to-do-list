@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | To-Do List Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <i data-lucide="check-square" class="logo-icon"></i>
+                <div class="logo-text">
+                    <h1>TaskFlow</h1>
+                    <span class="subtitle">Premium To-Do Management</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="stats-counter">
+                    <span class="stat-badge pending-badge">
+                        <i data-lucide="clock" class="icon-xs"></i>
+                        <span id="pending-count">0</span> Pending
+                    </span>
+                    <span class="stat-badge completed-badge">
+                        <i data-lucide="check-circle" class="icon-xs"></i>
+                        <span id="completed-count">0</span> Completed
+                    </span>
+                </div>
+                <button id="btn-seed" class="btn btn-secondary">
+                    <i data-lucide="database"></i>
+                    <span>Seed Demo Data</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            <!-- Left Panel: Create Task Form -->
+            <section class="form-section glass-card">
+                <div class="section-header">
+                    <i data-lucide="plus-circle" class="header-icon"></i>
+                    <h2>Create New Task</h2>
+                </div>
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title">Task Title <span class="required">*</span></label>
+                        <input type="text" id="task-title" placeholder="Enter task title..." required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" rows="4" placeholder="Enter details about this task..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="task-priority">Priority</label>
+                            <div class="select-wrapper">
+                                <select id="task-priority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="task-status">Status</label>
+                            <div class="select-wrapper">
+                                <select id="task-status">
+                                    <option value="Pending" selected>Pending</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i data-lucide="plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Tasks View & Filters -->
+            <section class="tasks-section">
+                <!-- Filters Bar -->
+                <div class="filters-bar glass-card">
+                    <div class="filter-groups">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Pending">Pending</button>
+                        <button class="filter-btn" data-filter="Completed">Completed</button>
+                    </div>
+                    <div class="sort-groups">
+                        <label for="sort-tasks">Sort By:</label>
+                        <div class="select-wrapper select-xs">
+                            <select id="sort-tasks">
+                                <option value="default">Default</option>
+                                <option value="priority-desc">Priority: High to Low</option>
+                                <option value="priority-asc">Priority: Low to High</option>
+                                <option value="title">Title (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Container -->
+                <div id="tasks-container" class="tasks-grid">
+                    <!-- Tasks will be rendered dynamically here -->
+                    <div class="empty-state">
+                        <i data-lucide="inbox" class="empty-icon"></i>
+                        <h3>No Tasks Found</h3>
+                        <p>Get started by creating a task or seeding demo data.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal Overlay -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-content glass-card animate-scale">
+            <div class="modal-header">
+                <div class="title-wrap">
+                    <i data-lucide="edit-3"></i>
+                    <h2>Edit Task</h2>
+                </div>
+                <button id="modal-close" class="btn-close" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-task-id">
+                <div class="form-group">
+                    <label for="edit-task-title">Task Title <span class="required">*</span></label>
+                    <input type="text" id="edit-task-title" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="edit-task-desc">Description</label>
+                    <textarea id="edit-task-desc" rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="edit-task-priority">Priority</label>
+                        <div class="select-wrapper">
+                            <select id="edit-task-priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="edit-task-status">Status</label>
+                        <div class="select-wrapper">
+                            <select id="edit-task-status">
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="edit-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
